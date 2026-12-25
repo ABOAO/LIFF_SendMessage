@@ -1,0 +1,12 @@
+{
+  "name": "liff-send-message-checks",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node build.cjs --check && node --test *.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2",
+    "terser": "5.46.1"
+  }
+}

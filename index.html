@@ -1,45 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#eff6f3">
     <title>自動發訊息工具2</title>
-    <!-- LIFF -->
-    <script src="https://static.line-scdn.net/liff/edge/versions/2.11.1/sdk.js"></script> 
-    <!-- vConsole -->
-    <script src="./vconsole.min.js"></script>
-    <script src="./liff-starter-V2.min.js"></script>
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
-    <!-- Custom styles for this template -->
-    <link href="./assets/css/floating-labels.css" rel="stylesheet">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./app.css?v=1d458c195b8e">
+    <script defer src="https://static.line-scdn.net/liff/edge/versions/2.11.1/sdk.js"></script>
+    <script defer src="./liff-starter-V2.min.js?v=5db818777890"></script>
 </head>
-
-
-<body data-gr-c-s-loaded="true">
-    <form class="form-signin" id="content">
-        <div class="text-center mb-4">
-            <h1 class="h3 mb-3 font-weight-strong">自動發訊息工具</h1>
-        </div>
-        <div class="form-label-group">
-            <select class="custom-select d-block w-100" id="type" onchange="changeType()" required>
-                <option value="choose" disable hidden selected>選擇消息類型</option>
-                <option value="text">文字</option>
-                <option value="image">圖片</option>
-                <option value="video">影片</option>
-                <option value="audio">語音</option>
-                <option value="sticker">貼圖</option>
-                <option value="stickerimage">貼圖圖片</option>
-                <option value="messages">訊息</option>
-                <option value="messagesUrl">網址訊息</option>
-                <option value="scanQr">掃描二維碼</option>
-                <option value="liffToken">獲得LIFF token</option>
-                <option value="genToken">生成LIFF token</option>
-            </select>
-        </div>
-        <div class="form-label-group">
-            <div class="custom-control custom-checkbox">
-                <input type="checkbox" id="share" class="custom-control-input">
+<body>
+    <main>
+        <header>
+            <div class="brand">
+                <svg viewBox="0 0 28 28" aria-hidden="true">
+                    <path fill="currentColor" d="M14 2C6.8 2 1 6.9 1 13c0 5.3 4.4 9.6 10.5 10.8l-.3 2.5c-.1.8.6 1 1.3.7C19 24.3 27 19.4 27 13 27 6.9 21.2 2 14 2Z"/>
+                    <path stroke="white" stroke-width="3.2" stroke-linecap="round" d="M8.5 13h.1M14 13h.1M19.5 13h.1"/>
+                </svg>
+                LINE LIFF
             </div>
-        </div>
-        <a href="#" id="liffSendMessage" class="btn btn-lg btn-primary btn-block">發送LIFF消息</a>
-    </form>
+            <h1>自動發訊息工具</h1>
+            <svg class="plane" viewBox="0 0 245 160" fill="none" aria-hidden="true">
+                <path d="M11 162C1 120 49 125 63 138S91 127 71 119C56 112 38 133 69 143S133 126 149 91" stroke="#60bba4" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+                <g fill="#fff" opacity=".82">
+                    <path d="M29 81c0-8 6-14 14-14h1a18 18 0 0 1 35-2c11-1 18 6 18 16Z"/>
+                    <path d="M181 132c1-8 7-13 16-13a22 22 0 0 1 43-1c10 0 17 5 17 14Z"/>
+                </g>
+                <path fill="#008d6c" d="m82 66 129-42-40 96-29-27-21 15-3-29Z"/>
+                <path fill="#00bf86" d="m82 66 129-42-93 55Z"/>
+                <path fill="#00775e" d="m118 79 93-55-90 84Z"/>
+                <path fill="#7fe4ba" d="m132 86 79-62-90 84Z"/>
+                <path fill="#00ac78" d="m132 86 79-62-40 96Z"/>
+                <path stroke="#e4fff5" stroke-width="2" stroke-linecap="round" d="m92 66 107-36"/>
+                <path fill="#07b67f" d="M87 23q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM212 74q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8Z"/>
+                <circle cx="52" cy="95" r="3" fill="#8bddb8"/>
+                <circle cx="154" cy="24" r="3.5" fill="#fff"/>
+            </svg>
+        </header>
+
+        <form id="content" autocomplete="off" novalidate>
+            <div class="field">
+                <label for="type">訊息類型</label>
+                <div class="select-wrap">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 3.5h10A4.5 4.5 0 0 1 21.5 8v6a4.5 4.5 0 0 1-4.5 4.5H10l-5 3v-3.6A4.5 4.5 0 0 1 2.5 14V8A4.5 4.5 0 0 1 7 3.5Z"/>
+                        <path d="M8 9h8m-8 4h5"/>
+                    </svg>
+                    <select id="type" required disabled>
+                        <option value="choose" disabled hidden selected>選擇訊息類型</option>
+                        <option value="text">文字</option>
+                        <option value="image">圖片</option>
+                        <option value="video">影片</option>
+                        <option value="audio">語音</option>
+                        <option value="sticker">貼圖</option>
+                        <option value="stickerimage">貼圖圖片</option>
+                        <option value="messages">訊息（JSON）</option>
+                        <option value="messagesUrl">網址訊息（JSON）</option>
+                        <option value="scanQr">掃描二維碼</option>
+                        <option value="liffToken">取得 LIFF token</option>
+                        <option value="genToken">生成 LIFF token</option>
+                    </select>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+            </div>
+            <div id="data"></div>
+            <label id="sharing" class="toggle">
+                <span>選擇分享對象<small id="destination">傳送至目前的 LINE 聊天室</small></span>
+                <input type="checkbox" role="switch" id="share" disabled>
+            </label>
+            <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <button id="liffSendMessage" type="submit" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m21 3-7 18-4-8-8-4 19-6Zm0 0L10 13"/>
+                </svg>
+                <span>連線中…</span>
+            </button>
+            <button type="button" id="liffLogin" hidden>登入 LINE</button>
+            <button type="button" id="retry" hidden>重新連線</button>
+            <noscript>請開啟 JavaScript，再重新載入頁面。</noscript>
+        </form>
+        <footer>
+            <span id="connection">正在連線至 LINE…</span>
+            <button type="button" id="liffLogout" class="link" hidden>登出</button>
+        </footer>
+    </main>
 </body>
+</html>
